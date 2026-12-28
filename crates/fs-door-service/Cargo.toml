@@ -1,0 +1,34 @@
+[package]
+name = "fs-door-service"
+description = "The door service: the one place that decides and signs. It keeps the private door key in an owner-only file, mints a stamp per connection after its decider said yes, and announces every rights epoch with a signed event"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[lints]
+workspace = true
+
+[dependencies]
+# `BootId`, `Ticks` and the `TicksSource` port (one read gives the boot id and the ticks together).
+fs-core-time = { version = "0.4.0", registry = "freesynergy" }
+fs-core-value = { version = "0.4.0", registry = "freesynergy" }
+# `encode`: the canonical stamp bytes, signed here and checked by every door client.
+fs-core-contract = { version = "0.1.0", registry = "freesynergy" }
+# The wire types and the ceiling the clients check against; the service and the clients share ONE definition.
+fs-door-signing = { version = "0.1.0", path = "../fs-door-signing", registry = "freesynergy" }
+fs-door-client = { version = "0.1.0", path = "../fs-door-client", registry = "freesynergy" }
+# The connector: `Checker`, `Handler`, `Signed`, `Message` (a stamp travels as a message without a body).
+fs-core-connector = { version = "0.1.0", registry = "freesynergy" }
+# `check_private_dir`: the folder of the key.
+fs-core-os = { version = "0.1.0", registry = "freesynergy" }
+# S1: Ed25519; the private key lives only in this process and is zeroed on drop.
+ed25519-dalek = { version = "2", default-features = false, features = ["std", "zeroize"] }
+# The local copies of the seed are wiped when dropped.
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"

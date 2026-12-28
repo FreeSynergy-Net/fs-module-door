@@ -1,0 +1,30 @@
+[package]
+name = "fs-door-plan-key"
+description = "The door's key of the role plan: an Ed25519 OpenPGP key in the door's private folder that signs exactly the bytes of an install plan (the one place of the door that signs OpenPGP)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The foreign OpenPGP crate, wrapped and never forked: ONE workspace line, shared with fs-door-signing (pinned exactly, no defaults).
+pgp = { workspace = true }
+# The random source the foreign crate's signing and key generation take (Ed25519 signing is deterministic; key generation is not).
+rand = "0.10"
+zeroize = "1"
+# `PlanKey`, the port this crate implements.
+fs-door-service = { version = "0.1.0", path = "../fs-door-service", registry = "freesynergy" }
+# The key-file and private-folder parts of the node: the secret key file is made and read through them only.
+fs-core-os = { version = "0.1.0", registry = "freesynergy" }
+
+[dev-dependencies]
+tempfile = "3"
+fs-door-signing = { version = "0.1.0", path = "../fs-door-signing", registry = "freesynergy" }
+pgp = { workspace = true }
+fs-core-time = { version = "0.4.0", registry = "freesynergy" }

@@ -1,0 +1,38 @@
+[package]
+name = "fs-door-signing"
+description = "The door signing crate: verifies a detached OpenPGP signature of a staged file against a root-owned list of pinned keys; verifying only, nothing is signed here"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[lints]
+workspace = true
+
+[dependencies]
+# The foreign OpenPGP crate, wrapped and never forked: pinned exactly, no default features (no compression), verifying only.
+pgp = { workspace = true }
+# The SHA-256 of the bytes that were hashed for the signature (`VerifiedFile::digest`).
+sha2 = "0.11"
+fs-core-value = { version = "0.4.0", registry = "freesynergy" }
+# The instant of the key file (`Utc`).
+fs-core-time = { version = "0.4.0", registry = "freesynergy" }
+# The one reader of the root-owned settings files of the door (typed, strict): foreign crates used unchanged, no default features.
+toml = { version = "0.9", default-features = false, features = ["parse", "serde"] }
+serde = "1"
+# `check_trusted_path`: the root-owned key file and its folder.
+fs-core-os = { version = "0.1.0", registry = "freesynergy" }
+
+# `open` with the link not followed.
+
+# The one reader of TOML text that starts with its format key.
+# The one name of the plan format.
+fs-core-install-plan = { version = "0.1.0", registry = "freesynergy" }
+fs-core-format-toml = { version = "0.1.0", registry = "freesynergy" }
+
+[dev-dependencies]
+tempfile = "3"
+serde = { version = "1", features = ["derive"] }

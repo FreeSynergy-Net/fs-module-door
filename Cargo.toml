@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/fs-core-door-client", "crates/fs-core-door-guard", "crates/fs-core-door-keys", "crates/fs-core-door-plan-key", "crates/fs-core-door-service", "crates/fs-core-door-session", "crates/fs-core-door-signing", "crates/fs-core-door-wiring", "crates/fs-core-door-wiring-kit"]
+members = ["crates/fs-door-client", "crates/fs-door-guard", "crates/fs-door-keys", "crates/fs-door-plan-key", "crates/fs-door-service", "crates/fs-door-session", "crates/fs-door-signing", "crates/fs-door-wiring", "crates/fs-door-wiring-kit"]
 
 [workspace.package]
 version = "0.1.0"
@@ -8,10 +8,10 @@ edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
 authors = ["FreeSynergy <support@freesynergy.net>"]
-repository = "https://github.com/FreeSynergy-Net/fs-core-door"
+repository = "https://github.com/FreeSynergy-Net/fs-module-door"
 
 [workspace.dependencies]
-# The ONE line of the foreign OpenPGP crate (fs-core-door-signing verifies, fs-core-door-plan-key signs): exact version, no default features.
+# The ONE line of the foreign OpenPGP crate (fs-door-signing verifies, fs-door-plan-key signs): exact version, no default features.
 pgp = { version = "=0.23.1", default-features = false }
 
 [workspace.lints.rust]

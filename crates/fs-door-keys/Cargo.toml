@@ -1,0 +1,23 @@
+[package]
+name = "fs-door-keys"
+description = "The ONE table of the keys the trusted layer and the consent prompt of the door keep: no program, theme or menu may bind them"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[lib]
+name = "fs_door_keys"
+
+[dependencies]
+# The one reader of TOML text that starts with its format key; the table is data in `data/reserved-keys.toml`, read through it.
+fs-core-format-toml = { version = "0.1.0", registry = "freesynergy" }
+# The ONE notation of a shortcut (`Control+Alt+Delete`, `Primary+S`) and the platform it is resolved for: this crate has no spelling of its own.
+fs-object-shortcut = { version = "0.1.0", registry = "freesynergy" }
+serde = { version = "1", features = ["derive"] }
+
+[lints]
+workspace = true
