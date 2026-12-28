@@ -1,5 +1,7 @@
 //! Rows of the miniature door: a stamp of a person made by the real minter is accepted by the real client, a changed byte is refused.
 
+#![cfg(unix)]
+
 use fs_core_door_wiring_kit::TestDoor;
 
 fn private() -> tempfile::TempDir {
