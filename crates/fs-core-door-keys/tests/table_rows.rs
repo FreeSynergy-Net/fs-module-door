@@ -8,7 +8,7 @@ use std::sync::LazyLock;
 use std::time::Duration;
 
 use fs_core_door_keys::{Action, Focus, KeyPress, Outcome, Prompt, ReservedKeys};
-use fs_core_format_shortcut::{Platform, Shortcut};
+use fs_object_shortcut::{Platform, Shortcut};
 
 const LINUX: Platform = Platform::Linux;
 const WINDOWS: Platform = Platform::Windows;

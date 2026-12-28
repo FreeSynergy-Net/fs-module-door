@@ -1,13 +1,13 @@
 //! The table of the reserved keys: the data file read once, checked, and held as a read-only value.
 //!
-//! Pattern: Registry as data (see the crate header). Every key is a [`Shortcut`] of the one notation of `fs-core-format-shortcut`; this
+//! Pattern: Registry as data (see the crate header). Every key is a [`Shortcut`] of the one notation of `fs-object-shortcut`; this
 //! crate has no spelling of its own.
 
 use std::sync::OnceLock;
 use std::time::Duration;
 
-use fs_core_format_shortcut::{Modifiers, Platform, Shortcut};
 use fs_core_format_toml::parse_toml;
+use fs_object_shortcut::{Modifiers, Platform, Shortcut};
 use serde::Deserialize;
 
 /// The format key of the table file.

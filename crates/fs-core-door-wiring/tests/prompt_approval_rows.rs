@@ -13,9 +13,9 @@ use std::time::Duration;
 use fs_core_door_keys::Focus;
 use fs_core_door_service::{Approval as _, PlanView};
 use fs_core_door_wiring::{Input, PinCheck, PromptApproval, Sitting, TrustedSurface};
-use fs_core_format_shortcut::{Platform, Shortcut};
 use fs_core_os::PlanId;
 use fs_core_value::Reference;
+use fs_object_shortcut::{Platform, Shortcut};
 
 fn ms(n: u64) -> Duration {
     Duration::from_millis(n)

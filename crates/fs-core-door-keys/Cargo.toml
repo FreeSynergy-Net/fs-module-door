@@ -16,7 +16,7 @@ name = "fs_core_door_keys"
 # The one reader of TOML text that starts with its format key; the table is data in `data/reserved-keys.toml`, read through it.
 fs-core-format-toml = { version = "0.1.0", registry = "freesynergy" }
 # The ONE notation of a shortcut (`Control+Alt+Delete`, `Primary+S`) and the platform it is resolved for: this crate has no spelling of its own.
-fs-core-format-shortcut = { version = "0.1.0", registry = "freesynergy" }
+fs-object-shortcut = { version = "0.1.0", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }
 
 [lints]

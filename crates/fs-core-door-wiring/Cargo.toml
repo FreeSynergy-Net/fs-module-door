@@ -31,7 +31,7 @@ fs-core-door-keys = { version = "0.1.0", path = "../fs-core-door-keys", registry
 # The key of the role plan, made by the word `plan-key.create`.
 fs-core-door-plan-key = { version = "0.1.0", path = "../fs-core-door-plan-key", registry = "freesynergy" }
 # The one notation of a key, for the keys the trusted surface reports.
-fs-core-format-shortcut = { version = "0.1.0", registry = "freesynergy" }
+fs-object-shortcut = { version = "0.1.0", registry = "freesynergy" }
 # `Handler`/`Answer`: the door serves its plan words as a host behind its own client.
 fs-core-connector = { version = "0.1.0", registry = "freesynergy" }
 fs-core-door-signing = { version = "0.1.0", path = "../fs-core-door-signing", registry = "freesynergy" }

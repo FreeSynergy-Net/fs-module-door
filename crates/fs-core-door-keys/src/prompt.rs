@@ -6,7 +6,7 @@
 
 use std::time::Duration;
 
-use fs_core_format_shortcut::{Platform, Shortcut};
+use fs_object_shortcut::{Platform, Shortcut};
 
 use crate::table::{Action, ReservedKeys};
 

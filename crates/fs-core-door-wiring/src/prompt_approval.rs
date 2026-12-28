@@ -10,9 +10,9 @@ use std::time::Duration;
 
 use fs_core_door_keys::{Focus, KeyPress, Outcome, Prompt, ReservedKeys};
 use fs_core_door_service::{Approval, PlanView};
-use fs_core_format_shortcut::{Platform, Shortcut};
 use fs_core_os::PlanId;
 use fs_core_value::Reference;
+use fs_object_shortcut::{Platform, Shortcut};
 
 /// What the trusted surface reports of the person, in the order it happens.
 #[derive(Clone, Debug, PartialEq, Eq)]

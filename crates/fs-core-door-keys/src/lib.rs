@@ -6,7 +6,7 @@
 //! does not read, a key that is not a shortcut, or a modifier or platform that is not known refuses the table as a whole (the build of the
 //! crate's own rows fails), never a smaller table.
 //!
-//! The notation is the ONE notation of `fs-core-format-shortcut` (`Control+Alt+Delete`, `Shift+Tab`, `ArrowLeft`, `Primary+S`); this crate has
+//! The notation is the ONE notation of `fs-object-shortcut` (`Control+Alt+Delete`, `Shift+Tab`, `ArrowLeft`, `Primary+S`); this crate has
 //! no spelling of its own. Comparison is done on a platform: `Primary` is Control on Linux and Windows and Meta (Cmd) on macOS.
 //!
 //! Rules the table carries: (1) a chord is reserved on the platforms it names; (2) every key combination with a reserved modifier is
