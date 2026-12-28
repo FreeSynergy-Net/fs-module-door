@@ -13,11 +13,15 @@
 //! * [`PlanKeyFile::load`] reads it back strictly and refuses a key whose public part equals the stamp key of the door (two keys, two jobs).
 //! * `PlanKeyFile` is a [`PlanKey`]: `sign(bytes)` is the detached signature over exactly these bytes.
 //!
+//! The key file is made in the private folder of the door, which only the unix parts of the node know: other systems build an empty crate.
+//!
 //! The public part is pinned by a person or root in the root-owned trusted-keys file with the role `plan`; the door never writes that file.
 
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]
 
+#[cfg(unix)]
 mod file;
 
+#[cfg(unix)]
 pub use file::{PlanKeyError, PlanKeyFile, PlanPublic};
