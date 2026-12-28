@@ -4,7 +4,6 @@
 
 use serde::Deserialize;
 
-use crate::read_trusted_toml;
 use fs_core_format_toml::parse_toml;
 
 #[derive(Debug, Deserialize)]
@@ -53,6 +52,8 @@ fn the_file_is_judged_by_handle_bounded_and_a_loose_or_missing_file_is_refused()
     use std::os::unix::fs::PermissionsExt as _;
 
     use fs_core_os::PathFloor;
+
+    use crate::read_trusted_toml;
 
     let dir = tempfile::tempdir_in(env!("CARGO_MANIFEST_DIR")).unwrap();
     fs::set_permissions(dir.path(), fs::Permissions::from_mode(0o700)).unwrap();

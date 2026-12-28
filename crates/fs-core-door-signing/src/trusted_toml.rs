@@ -59,7 +59,6 @@ pub fn read_trusted_toml_with_facts<T: DeserializeOwned>(
     format: &str,
     max_bytes: u64,
 ) -> Result<(T, FileFacts), TomlRefused> {
-    use std::os::unix::fs::MetadataExt as _;
     let node = fs_core_os::this_node();
     let judged = node
         .trusted_path()
@@ -69,16 +68,7 @@ pub fn read_trusted_toml_with_facts<T: DeserializeOwned>(
         .file_handle()
         .reopen_for_read(&judged)
         .map_err(|_| refuse("the file cannot be opened"))?;
-    let meta = file
-        .metadata()
-        .map_err(|_| refuse("the file cannot be inspected"))?;
-    let facts = FileFacts {
-        owner: meta.uid(),
-        mode: meta.mode() & 0o7777,
-        device: meta.dev(),
-        inode: meta.ino(),
-        modified: meta.mtime(),
-    };
+    let facts = facts_of(&file)?;
     let mut text = String::new();
     file.take(max_bytes + 1)
         .read_to_string(&mut text)
@@ -87,4 +77,26 @@ pub fn read_trusted_toml_with_facts<T: DeserializeOwned>(
         return Err(refuse("the file is too long"));
     }
     parse_toml(&text, format).map(|value| (value, facts))
+}
+
+/// The facts of an open file (owner, mode, device, inode, time of the last change), from the handle.
+#[cfg(unix)]
+fn facts_of(file: &std::fs::File) -> Result<FileFacts, TomlRefused> {
+    use std::os::unix::fs::MetadataExt as _;
+    let meta = file
+        .metadata()
+        .map_err(|_| refuse("the file cannot be inspected"))?;
+    Ok(FileFacts {
+        owner: meta.uid(),
+        mode: meta.mode() & 0o7777,
+        device: meta.dev(),
+        inode: meta.ino(),
+        modified: meta.mtime(),
+    })
+}
+
+/// Other systems have no owner, mode and inode of a file in this sense: the reader refuses (fail closed) until a platform part reads them.
+#[cfg(not(unix))]
+fn facts_of(_file: &std::fs::File) -> Result<FileFacts, TomlRefused> {
+    Err(refuse("the facts of a file are not read on this system"))
 }
