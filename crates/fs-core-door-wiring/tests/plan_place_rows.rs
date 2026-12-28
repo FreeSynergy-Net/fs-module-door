@@ -1,7 +1,7 @@
 //! Rows of the door's plan placing: sign, prove with the helper's own verifier, place the pair; nothing stands unless all three held.
 //!
 //! Pattern: Test rows with the REAL door stamp, the REAL signing word, the REAL verifier and the REAL private folder; only the key
-//! that signs is a fixture (a made-up key, signature made with GnuPG over the fixture plan), since the signing key adapter is its own crate.
+//! that signs is a fixture (a made-up key, signature made with `GnuPG` over the fixture plan), since the signing key adapter is its own crate.
 
 #![cfg(all(unix, fs_core_os_fake))]
 

@@ -191,7 +191,6 @@ fn an_owed_raise_survives_a_restart_and_the_new_port_makes_it_first() {
         }),
         "the intent stands on disk before the raiser is called"
     );
-    drop(before);
     raiser.explode.store(false, Ordering::SeqCst);
     let after = EpochRequests::new(&raiser, &sink, &audit, GAP).with_store(&store);
     assert_eq!(
@@ -217,7 +216,6 @@ fn a_folded_revoke_survives_a_restart_and_is_raised_when_the_gap_has_passed() {
         before.request(EpochReason::Revoke, at(2)),
         Err(NotRaised::Folded)
     );
-    drop(before);
     let after = EpochRequests::new(&raiser, &sink, &audit, GAP).with_store(&store);
     assert_eq!(
         after.due(at(3)),
