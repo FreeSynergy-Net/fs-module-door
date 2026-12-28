@@ -3,6 +3,8 @@
 //!
 //! Pattern: Test rows over a scripted trusted surface (the compositor draws in production).
 
+#![cfg(unix)]
+
 use std::collections::VecDeque;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
