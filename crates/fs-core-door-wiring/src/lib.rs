@@ -36,9 +36,11 @@ mod pin_check;
 mod plan_key_word;
 #[cfg(unix)]
 mod plan_place;
+#[cfg(unix)]
 mod plan_reader;
 #[cfg(unix)]
 mod plan_words;
+#[cfg(unix)]
 mod prompt_approval;
 mod record;
 #[cfg(unix)]
@@ -67,9 +69,11 @@ pub use pin_check::{TrustedFilePin, WallClock};
 pub use plan_key_word::{ConfirmCreation, CreateAudit, CreateReason, PlanKeyCreate};
 #[cfg(unix)]
 pub use plan_place::{PlaceRefused, PlanPlacer, SignAndPlace};
+#[cfg(unix)]
 pub use plan_reader::InstalledPlanReader;
 #[cfg(unix)]
 pub use plan_words::{CREATE_KEY, Clocks, PersonInput, PlanWords, SIGN_PLAN};
+#[cfg(unix)]
 pub use prompt_approval::{Input, PinCheck, PromptApproval, Sitting, TrustedSurface};
 pub use record::{RecordsError, SeatClasses, SeatRecord, SeatRecords};
 #[cfg(unix)]
