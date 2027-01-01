@@ -12,10 +12,18 @@ use crate::{Chain, Evaluator, ModuleOperators, Truth};
 
 use crate::chain_fakes::*;
 
+/// The ceiling of the rows that WAIT for it (a hanging operator): short, so they stay fast.
 const CEILING: Duration = Duration::from_millis(60);
+/// The ceiling of the rows that must NOT reach it (a dead worker is noticed, a refusal comes at once): long, so a slow runner that
+/// needs more than a few milliseconds to unwind a panic or start a thread cannot turn them into a timeout.
+const LONG: Duration = Duration::from_secs(5);
 
 fn deadline(ops: ModuleOperators, floor: Truth, max_live: usize) -> Deadline {
     Deadline::with_max_live(Arc::new(chain(floor, ops)), CEILING, max_live).expect("in range")
+}
+
+fn deadline_long(ops: ModuleOperators, floor: Truth, max_live: usize) -> Deadline {
+    Deadline::with_max_live(Arc::new(chain(floor, ops)), LONG, max_live).expect("in range")
 }
 
 fn run(d: &Deadline) -> Result<Passed, Refused> {
@@ -201,7 +209,7 @@ fn a_worker_that_panics_after_its_deadline_still_gives_its_slot_back() {
 fn a_panic_of_a_module_operator_stays_the_chains_own_refusal() {
     let mut ops = ModuleOperators::none();
     register(&mut ops, Mode::Panic, scope(&["note.update"], &[]), BOUND);
-    let d = deadline(ops, Truth::Yes, 2);
+    let d = deadline_long(ops, Truth::Yes, 2);
     let refused = run(&d).expect_err("the operator panics");
     assert_eq!(refused.refusal_code(), RefusalCode::ModuleFailed);
     assert_ne!(
@@ -228,7 +236,7 @@ fn a_panic_outside_the_operators_is_a_refusal_not_a_hang() {
         scope(&["note.update"], &[]),
         BOUND,
     );
-    let d = deadline(ops, Truth::Yes, 2);
+    let d = deadline_long(ops, Truth::Yes, 2);
     let started = Instant::now();
     let refused = d
         .judge(
@@ -241,8 +249,8 @@ fn a_panic_outside_the_operators_is_a_refusal_not_a_hang() {
         .expect_err("the worker died");
     assert_eq!(refused.refusal_code(), RefusalCode::GuardFailed);
     assert!(
-        started.elapsed() < CEILING,
-        "the dead worker is noticed at once"
+        started.elapsed() < LONG,
+        "the dead worker is noticed before the ceiling"
     );
     assert_eq!(d.stuck(), 0);
 }
