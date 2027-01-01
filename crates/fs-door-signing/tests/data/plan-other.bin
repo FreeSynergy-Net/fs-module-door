@@ -1,0 +1,12 @@
+format = "fs-install-plan/2"
+nonce = "101112131415161718191a1b1c1d1e1f"
+boot = "boot1"
+expires = 600
+
+[[step]]
+kind = "install"
+system = "rpm"
+name = "people"
+version = "2.0.0"
+digest = "0000000000000000000000000000000000000000000000000000000000000000"
+staged = "people-2.0.0.rpm"

@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/fs-door-client", "crates/fs-door-guard", "crates/fs-door-keys", "crates/fs-door-plan-key", "crates/fs-door-service", "crates/fs-door-session", "crates/fs-door-signing", "crates/fs-door-wiring", "crates/fs-door-wiring-kit"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-module-door"
+
+[workspace.dependencies]
+# The ONE line of the foreign OpenPGP crate (fs-door-signing verifies, fs-door-plan-key signs): exact version, no default features.
+pgp = { version = "=0.23.1", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+# The fakes of fs-core-os are the rustc cfg `fs_os_fake`, set only by a test run (RUSTFLAGS).
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(fs_os_fake)'] }

@@ -1,0 +1,64 @@
+format = "fs-reserved-keys/2"
+
+# One notation for every key in this file: the notation of the shortcut crate (`Control+Alt+Delete`, `Shift+Tab`, `ArrowLeft`, the W3C
+# aria-keyshortcuts spelling with `Primary`). A line that names `platforms` holds only there; a line without it holds on every platform.
+
+# The chords of the operating system the trusted layer keeps.
+[[chord]]
+key = "Control+Alt+Delete"
+
+[[chord]]
+key = "Control+Alt+Backspace"
+
+[[chord]]
+key = "Control+Alt+Escape"
+
+# The chords of macOS that the system keeps. On macOS `Primary` is Cmd (the Meta key), so a whole-Meta reservation would take every
+# `Primary+<key>` of every program: only the listed Cmd chords are reserved there.
+[[chord]]
+key = "Meta+Q"
+platforms = ["apple"]
+
+[[chord]]
+key = "Meta+Space"
+platforms = ["apple"]
+
+[[chord]]
+key = "Meta+Tab"
+platforms = ["apple"]
+
+# The keys of the consent prompt: while a prompt of the trusted layer is up, these are the prompt's own and every other shortcut is held
+# back. Enter does NOT accept: it activates the focused button, and the focus starts on Deny. Escape denies at once.
+[[prompt]]
+key = "Enter"
+action = "activate-focused"
+
+[[prompt]]
+key = "Escape"
+action = "deny"
+
+[[prompt]]
+key = "Tab"
+action = "focus-next"
+
+[[prompt]]
+key = "Shift+Tab"
+action = "focus-previous"
+
+[[prompt]]
+key = "ArrowRight"
+action = "focus-next"
+
+[[prompt]]
+key = "ArrowLeft"
+action = "focus-previous"
+
+# The Accept button arms only this long after the prompt is fully drawn (milliseconds; the table is refused outside 300..=5000).
+[guard]
+arm_after_ms = 750
+
+# Every combination that has this modifier is the operating system's, on the platforms named. Linux and Windows keep the Meta key for
+# the shell; macOS does not appear here (see the chords above).
+[[modifier]]
+name = "Meta"
+platforms = ["linux", "windows"]

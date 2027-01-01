@@ -1,0 +1,12 @@
+format = "fs-install-plan/2"
+nonce = "000102030405060708090a0b0c0d0e0f"
+boot = "boot1"
+expires = 600
+
+[[step]]
+kind = "install"
+system = "rpm"
+name = "tasks"
+version = "1.2.3"
+digest = "0000000000000000000000000000000000000000000000000000000000000000"
+staged = "tasks-1.2.3.rpm"

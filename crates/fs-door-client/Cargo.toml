@@ -1,0 +1,30 @@
+[package]
+name = "fs-door-client"
+description = "The layer-0 door client every host runs: it verifies the door stamp on every message locally (signature, audience, connection, peer, boot, life, rights epoch) and gives every failure the same refusal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[lints]
+workspace = true
+
+[dependencies]
+# `BootId`, `Ticks` and the `TicksSource` port (one read gives the boot id and the ticks together).
+fs-core-time = { version = "0.4.0", registry = "freesynergy" }
+# The checked names, `BootId`, `Ticks` and `ConnectionId` of the core.
+fs-core-value = { version = "0.4.0", registry = "freesynergy" }
+# The connector: `Signed`, `ConnectionFacts` and the `Checker` port this client implements.
+fs-connection-local = { version = "0.1.1", registry = "freesynergy" }
+# The one encoder and decoder of the canonical stamp bytes `fs-door-stamp/1`.
+fs-connection-local-contract = { version = "0.1.1", registry = "freesynergy" }
+# S1: Ed25519; the public key only (the private key lives in the door service).
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+fs-core-os = { version = "0.2.0", registry = "freesynergy" }
+ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+fs-core-command = { version = "0.4.0", registry = "freesynergy" }

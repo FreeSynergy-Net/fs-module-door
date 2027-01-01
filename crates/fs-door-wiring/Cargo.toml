@@ -1,0 +1,53 @@
+[package]
+name = "fs-door-wiring"
+description = "The wiring of the door: the real Seats (who a measured process is, from read-only seat records) and, in later heads, the real Decider (the guard chain, the rights and the ceilings); the one place that knows both the minter and the guard"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[lints]
+workspace = true
+
+[dependencies]
+# `Acting`, `PeerFacts` and the names a seat carries.
+fs-connection-local-contract = { version = "0.1.1", registry = "freesynergy" }
+# `Reference`, `PersonRef`, `PartyKind`.
+fs-core-value = { version = "0.4.0", registry = "freesynergy" }
+# The guard chain, the floor and the facts the mint decision runs through.
+fs-door-guard = { version = "0.1.0", path = "../fs-door-guard", registry = "freesynergy" }
+# `SignedEpoch`: the event a raised epoch announces to the hosts.
+fs-door-client = { version = "0.1.0", path = "../fs-door-client", registry = "freesynergy" }
+# The `Seats` port and `Seated`, which this crate implements.
+fs-door-service = { version = "0.1.0", path = "../fs-door-service", registry = "freesynergy" }
+fs-door-session = { version = "0.1.0", path = "../fs-door-session", registry = "freesynergy" }
+# The node of this build: its boot clock times the chain (never `Instant`, never the wall clock).
+fs-core-os = { version = "0.2.0", registry = "freesynergy" }
+# `this_node` and `random`: the node of this machine.
+fs-os-unix-peer = { version = "0.2.0", registry = "freesynergy" }
+# The one reader of the root-owned settings files (typed TOML, trusted path).
+# The consent prompt as a state machine (the keys it keeps and the guard time of its Accept button).
+fs-door-keys = { version = "0.1.0", path = "../fs-door-keys", registry = "freesynergy" }
+# The key of the role plan, made by the word `plan-key.create`.
+fs-door-plan-key = { version = "0.1.0", path = "../fs-door-plan-key", registry = "freesynergy" }
+# The one notation of a key, for the keys the trusted surface reports.
+fs-object-shortcut = { version = "0.1.0", registry = "freesynergy" }
+# `Handler`/`Answer`: the door serves its plan words as a host behind its own client.
+fs-connection-local = { version = "0.1.1", registry = "freesynergy" }
+fs-door-signing = { version = "0.1.0", path = "../fs-door-signing", registry = "freesynergy" }
+serde = { version = "1", features = ["derive"] }
+# The digest of a record file (a changed file raises the rights epoch).
+sha2 = "0.11"
+# `Ticks`: the stopwatch of the chain and the start time of a measured peer in the rows.
+fs-core-time = { version = "0.4.0", registry = "freesynergy" }
+
+# The one reader of TOML text that starts with its format key.
+fs-format-toml = { version = "0.1.0", registry = "freesynergy" }
+
+[dev-dependencies]
+tempfile = "3"
+# The in-memory adapters: TEST SUPPORT ONLY, never a normal dependency (the architecture row checks it).
+fs-door-wiring-kit = { path = "../fs-door-wiring-kit" }

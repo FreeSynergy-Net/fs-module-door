@@ -1,0 +1,5 @@
+# The words that may answer WITHOUT a session (one word per line). A word is public only when its audience in the sheet says `public`
+# AND it is on this list: a module cannot make its own word public. Nothing of the workflow module is here, and a public word never
+# lists modules or other words.
+help
+version

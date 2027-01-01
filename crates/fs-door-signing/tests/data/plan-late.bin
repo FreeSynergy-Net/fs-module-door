@@ -1,0 +1,12 @@
+format = "fs-install-plan/2"
+nonce = "202122232425262728292a2b2c2d2e2f"
+boot = "boot1"
+expires = 600
+
+[[step]]
+kind = "install"
+system = "rpm"
+name = "notes"
+version = "0.1.0"
+digest = "0000000000000000000000000000000000000000000000000000000000000000"
+staged = "notes-0.1.0.rpm"
